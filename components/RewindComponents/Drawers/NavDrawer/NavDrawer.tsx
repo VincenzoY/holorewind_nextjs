@@ -6,6 +6,7 @@ import CreditsDrawer from "../CreditsDrawer/CreditsDrawer"
 import HelpDrawer from "../HelpDrawer/HelpDrawer"
 import { useLocalStorage } from "@/lib/hooks/useLocalStorage"
 import { useEffect, useState } from "react"
+import MainLogo from "@/components/Icons/MainLogo/MainLogo"
 
 interface NavDrawerProps {
 }
@@ -27,8 +28,13 @@ const NavDrawer: React.FC<NavDrawerProps> = () => {
     }, [])
 
     const HomeIconLink = (
-        <Link href="/" className="w-16 ml-2" onClick={modal.hide}>
-            <Logo />
+        <Link href="/" className="w-full" onClick={modal.hide}>
+            <div className="flex items-center">
+                <div className="w-24 flex-none">
+                    <Logo />
+                </div>
+                <MainLogo className="text-3xl"/>
+            </div>      
         </Link>
     )
 

@@ -16,7 +16,7 @@ const HelpDrawer: React.FC<HelpDrawerProps> = () => {
                         If you have any issues/comments, send me a message {" "}
                         <Link href="https://x.com/vincen2o_" target="blank">
                             @yuyu
-                        </Link> and I&apos;ll try to help you out.
+                        </Link>{' '}and I&apos;ll try to help you out.
                     </p>
                     <p className="text-md">
                         TLDR: watch time is the most accurate for a person who watches one video at a time and either watches a video to the end 

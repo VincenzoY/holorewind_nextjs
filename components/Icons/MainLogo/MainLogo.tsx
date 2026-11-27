@@ -13,7 +13,7 @@ interface MainLogo {
 
 const MainLogo: React.FC<MainLogo> = ({ className }) => {
     return (
-        <div className={`text-6xl md:text-9xl ${className}`}>
+        <div className={className}>
             <span className={css.noise} style={{"--brightness": '100%'} as CustomCSSProperties}>HoloRewind</span>
         </div>
     )
