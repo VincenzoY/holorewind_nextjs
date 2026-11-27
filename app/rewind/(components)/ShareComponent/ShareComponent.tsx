@@ -3,7 +3,6 @@
 import { RewindContext } from '../../(context)/RewindContext';
 import { useContext, useState } from 'react';
 import { RewindDataType } from '@/lib/rewind/rewindData/rewindData';
-import BlankFile from '@/components/RewindComponents/BlankFile/BlankFile';
 import { createRewind, fetchChannelByChannelIds } from '@/lib/pocketbase/utils';
 import LinkIcon from '@/components/Icons/LinkIcon/LinkIcon';
 import { toast } from 'react-toastify';
@@ -11,7 +10,7 @@ import { useLocalStorage } from '@/lib/hooks/useLocalStorage';
 import TwitterLogo from '@/components/Icons/TwitterIcon/TwitterIcon';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import Image from "next/image"
+import RewindShareImage from './RewindShareImage';
 
 interface ShareComponentProps {
     rewindId?: string
@@ -19,10 +18,16 @@ interface ShareComponentProps {
 
 export default function ShareComponent({ rewindId: rewindIdParam }: ShareComponentProps) {
     const rewindData = useContext(RewindContext) as RewindDataType
-    const { total_unique_videos_viewed: uniqueViews, total_channel_count: channelCount, filter } = rewindData
+    const { filter } = rewindData
     // initial launch didn't include viewsPerChannel so must keep watchTimePerChannel for back compat
     const { channel_watch_time: watchTimePerChannel, channel_unique_views: uniqueViewsPerChannel} = rewindData
     const dataPerChannel: Array<{ key: number, channel_id: string }> = uniqueViewsPerChannel ?? watchTimePerChannel
+
+    const topChannelIds = dataPerChannel.slice(0, 10).map(item => item.channel_id)
+    const { data: channels } = useQuery({
+        queryKey: ['fetchChannels', topChannelIds],
+        queryFn: () => fetchChannelByChannelIds(topChannelIds)
+    })
 
     const [rewindId, setRewindId] = useState(rewindIdParam)
     const [_, setStorageRewindId] = useLocalStorage<string>("rewindId")
@@ -61,28 +66,12 @@ export default function ShareComponent({ rewindId: rewindIdParam }: ShareCompone
                 <span className="border-t-4 border-b-4 border-ame-gold border-solid text-page-white p-2 text-2xl">
                     <b>Share your HoloRewind</b>
                 </span>
-                <div className="inline-grid gap-6 lg:grid-cols-2 grid-cols-1">
-                        <BlankFile>
-                            <div className='flex flex-col gap-2'>
-                                <h2 className="text-2xl font-bold">HoloRewind</h2>
-                                <div className='h-1 bg-[#3C3C3C]'/>
-                                <div className='flex flex-col items-center'>
-                                    <h2 className="text-xl font-bold"><b className="font-bold text-4xl text-ame-gold">{uniqueViews}</b> videos</h2>
-                                    <h2 className="text-xl font-bold"><b className="font-bold text-4xl text-ame-gold">{channelCount}</b> channels</h2>
-                                </div>
-                                <div className='h-1 bg-[#3C3C3C]'/>
-                                <div>
-                                    <h3 className="text-md font-bold">Top Channels</h3>
-                                    <div className='grid grid-rows-5 grid-cols-2 gap-x-4 mr-2 ml-2'>
-                                        {dataPerChannel.slice(0, 10).map((item) => <ChannelList channelId={item.channel_id} key={item.channel_id} />)}
-                                    </div>
-                                </div>
-                                <div className='flex justify-around'>
-                                    {dataPerChannel.slice(0, 3).map((item) => <ChannelThumbnail channelId={item.channel_id} key={item.channel_id} />)}
-                                </div>
-                                <p className='text-xs'>Find yours @ holorewind.com</p>
-                            </div>
-                        </BlankFile>
+                <div className="inline-grid gap-6 xl:grid-cols-2 grid-cols-1">
+                    {channels && (
+                        <div className="[zoom:0.2] sm:[zoom:0.35] lg:[zoom:0.4]">
+                            <RewindShareImage rewind={rewindData} channels={channels} />
+                        </div>
+                    )}
                     <div>
                         <div className='flex flex-col gap-4'>
                             <ShareButton 
@@ -117,32 +106,6 @@ export default function ShareComponent({ rewindId: rewindIdParam }: ShareCompone
                 </div>
             </div>
         </>
-    )
-}
-
-const ChannelThumbnail = ({channelId}: {channelId: string}) => {      
-    const { data: channel } = useQuery({ 
-        queryKey: ['fetchChannel', channelId], 
-        queryFn: async () => (await fetchChannelByChannelIds([channelId]))[channelId]
-    })
-                        
-    if (!channel) return
-
-    return (
-        <Image width={200} height={200} src={channel.photo} className="line-clamp-3 rounded-sm w-20 h-20" alt={`Photo for ${channel?.name}`}/>
-    )
-}
-
-const ChannelList = ({channelId}: {channelId: string}) => {
-    const { data: channel } = useQuery({ 
-        queryKey: ['fetchChannel', channelId], 
-        queryFn: async () => (await fetchChannelByChannelIds([channelId]))[channelId]
-    })
-                        
-    if (!channel) return
-                                            
-    return (
-        <div className='truncate text-sm'>{channel.name}</div>
     )
 }
 
