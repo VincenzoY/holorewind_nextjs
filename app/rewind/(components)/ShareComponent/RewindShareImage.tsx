@@ -1,3 +1,4 @@
+import ChannelImage from "@/components/RewindComponents/ChannelImage/ChannelImage"
 import MainLogo from "@/components/Icons/MainLogo/MainLogo"
 import { Channel } from "@/lib/pocketbase/pocketbase"
 import { RewindDataType } from "@/lib/rewind/rewindData/rewindData"
@@ -27,9 +28,11 @@ export default function RewindShareImage({rewind, channels}: RewindShareImagePro
                             const channel = channels[item.channel_id]
 
                             return (
-                                <img
-                                    src={channel.photo}
-                                    className="w-52 rounded-md" alt={`Photo for ${channel.name}`}
+                                <ChannelImage
+                                    width={208}
+                                    height={208}
+                                    channel={channel}
+                                    className="w-52 rounded-md"
                                     key={channel.channel_id}
                                 />
                             )
