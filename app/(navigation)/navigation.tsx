@@ -6,6 +6,7 @@ import BarsIcon from "@/components/Icons/BarsIcon/BarsIcon"
 import CircleInfoIcon from "@/components/Icons/CircleInfoIcon/CircleInfoIcon"
 import CircleQuestionIcon from "@/components/Icons/CircleQuestionIcon/CircleQuestionIcon"
 import Logo from "@/components/Icons/Logo/Logo"
+import MainLogo from "@/components/Icons/MainLogo/MainLogo"
 import CreditsDrawer from "@/components/RewindComponents/Drawers/CreditsDrawer/CreditsDrawer"
 import HelpDrawer from "@/components/RewindComponents/Drawers/HelpDrawer/HelpDrawer"
 import NavDrawer from "@/components/RewindComponents/Drawers/NavDrawer/NavDrawer"
@@ -43,18 +44,25 @@ export default function Navigation() {
                         </button>
                     </div>
                     <div className="hidden lg:flex lg:gap-x-12 lg:items-center">
-                        <Link href="/" className="w-24">
-                            <Logo />
+                        <Link href="/" className="group">
+                            <div className="flex items-center">
+                                <div className="w-24 flex-none">
+                                    <Logo />
+                                </div>
+                                <MainLogo className="text-4xl"/>
+                            </div>      
                         </Link>
-                        {isClient && hasRewindData && <Link href="/rewind">
-                            <Button>
-                                My Rewind
-                            </Button>
-                        </Link>}
                     </div>
                 </div>
                 <div>
-                    <div className="hidden lg:flex gap-x-6">
+                    <div className="hidden lg:flex gap-x-6 items-center">
+                        {isClient && hasRewindData && (
+                            <Link href="/rewind">
+                                <Button>
+                                    My Rewind
+                                </Button>
+                            </Link>
+                        )}
                         <IconButton size="sm" onClick={() => NiceModal.show(HelpDrawer)}>
                             <CircleQuestionIcon width={24} height={24} className="fill-page-white"/>
                         </IconButton>

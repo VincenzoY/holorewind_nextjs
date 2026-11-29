@@ -21,9 +21,9 @@ const CreditsDrawer: React.FC<CreditsDrawerProps> = () => {
                     </p>
                     <p className="text-md">
                         Thanks to {" "} 
-                        <Link href="https://x.com/Anonamos_701" target="blank">
-                            @advarcher
-                        </Link> for the cool background art!
+                        <Link href="https://x.com/_moch0rizo" target="blank">
+                            @_moch0rizo
+                        </Link> for the amazing background art!
                     </p>
                     <p className="text-md">
                         This site was inspired by Anthony Teo&apos;s {" "}
