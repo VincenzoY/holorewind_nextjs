@@ -5,6 +5,7 @@ import { PageProps } from './page'
 import { notFound } from 'next/navigation'
 import pb from '@/lib/pocketbase/pocketbase'
 import { fetchChannelByChannelIds } from '@/lib/pocketbase/utils'
+import { withWorkingPhoto } from '@/lib/channel/channelPhoto'
  
 export const runtime = 'edge'
 
@@ -25,6 +26,12 @@ export default async function Image(
   const { rewind } = await pb.fetchRecordFromCollectionById<RewindDBEntry>("rewinds", id).catch(notFound)
   const dataPerChannel: Array<{key: number, channel_id: string}> = rewind.channel_unique_views ?? rewind.channel_watch_time
   const channels = await fetchChannelByChannelIds(dataPerChannel.map(item => item.channel_id))
+
+  // the OG image only shows the top 3 channel photos, and can't fall back on load error
+  const topChannelIds = dataPerChannel.slice(0, 3).map(item => item.channel_id)
+  await Promise.all(topChannelIds.map(async (channelId) => {
+    if (channels[channelId]) channels[channelId] = await withWorkingPhoto(channels[channelId])
+  }))
 
   const fontRobotoRegular = fetch(
     new URL('../../fonts/Roboto-Regular.ttf', import.meta.url)
