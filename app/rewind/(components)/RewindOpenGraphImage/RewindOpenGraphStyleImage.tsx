@@ -58,13 +58,13 @@ export default function RewindOpenGraphStyleImage({rewind, channels}: RewindOpen
                     </div>
                     <div tw='h-3 w-full bg-[#3C3C3C] shrink-0'/>
                     <div tw="grow flex flex-col">
-                        <h3 tw="text-4xl font-bold">Top Channels</h3>
+                        <h3 tw="text-5xl font-bold my-2">Top Channels</h3>
                         <div tw='flex'>
                             <ChannelsColumn channelData={dataPerChannel.filter((_, i) => i % 2 === 0)} channels={channels}/>
                             <ChannelsColumn channelData={dataPerChannel.filter((_, i) => i % 2 === 1)} channels={channels}/>
                         </div>
                     </div>
-                    <p tw='text-3xl'>Find yours @ holorewind.com</p>
+                    <p tw='text-4xl'>Find yours @ holorewind.com</p>
                 </div>
             </div>
         </div>
