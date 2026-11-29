@@ -68,7 +68,7 @@ export default function ShareComponent({ rewindId: rewindIdParam }: ShareCompone
                 </span>
                 <div className="inline-grid gap-6 xl:grid-cols-2 grid-cols-1">
                     {channels && (
-                        <div className="[zoom:0.2] sm:[zoom:0.35] lg:[zoom:0.4]">
+                        <div className="[zoom:0.25] sm:[zoom:0.35] lg:[zoom:0.4]">
                             <RewindShareImage rewind={rewindData} channels={channels} />
                         </div>
                     )}
