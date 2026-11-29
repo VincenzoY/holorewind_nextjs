@@ -37,7 +37,7 @@ const CreditsDrawer: React.FC<CreditsDrawerProps> = () => {
                         Thanks to {" "}
                         <Link href="https://holodex.net/" target="blank">
                             Holodex
-                        </Link> as this project wouldn&apos;t be possible without their API. 
+                        </Link>{' '}as this project wouldn&apos;t be possible without their API. 
                         (I didn&apos;t know going in how restrictive YouTube&apos;s API would be)
                     </p>
                     <p className="text-md">
@@ -46,6 +46,18 @@ const CreditsDrawer: React.FC<CreditsDrawerProps> = () => {
                             @yuyu
                         </Link>.
                         (You should go follow me :D) 
+                    </p>
+                    <hr className="border-ame-gold border-1"/>
+                    <p className="text-md">
+                        Another year has gone by and I feel so old now... (jk i&apos;m not that old). Since this project is annual, it really
+                        makes me reminisce on how the world has changed in the past year. I don&apos;t want to get too into the weeds about
+                        current events but there&apos;s a lot of things that are both amazing and scary as the future arrives (maybe faster than expected).
+                        <br /><br />
+                        On the VTuber side, I will admit I&apos;ve kinda been watching less. I&apos;ve always kinda only watched big collabs/solo events and,
+                        at least to me, there&apos;s been less going on. Maybe that has to do with some of the graduations or maybe that&apos;s just my changing tastes.
+                        At least for this project though, I&apos;m happy to keep it going and also commissioning pretty background art. Here&apos;s to another year!
+                        <br /><br />
+                        - 2026
                     </p>
                     <hr className="border-ame-gold border-1"/>
                     <p className="text-md">
