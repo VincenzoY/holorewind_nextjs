@@ -12,7 +12,7 @@ const config: Config = {
         background: "var(--background)",
         foreground: "var(--foreground)",
         "page-white": "#f4f6f8",
-        "file-white": "#EDEAE0F0",
+        "file-white": "#F4F6F8F0",
         "ame-brown": "#80534E",
         "ame-gold": "#F6CA77"
       },
