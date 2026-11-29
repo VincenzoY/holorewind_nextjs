@@ -30,7 +30,7 @@ const BackgroundImage = () => {
       priority
       className="
         fixed top-1/2 -translate-y-1/2 max-w-none h-auto -z-10 bg-black
-        w-[max(200vw,177.78vh)] left-[calc(50vw_-_0.75*max(200vw,177.78vh))]
+        w-[max(200vw,177.78vh)] left-[calc(50vw_-_0.7*max(200vw,177.78vh))]
         md:inset-0 md:translate-y-0 md:w-full md:h-full md:object-cover md:object-right
       "
     />
