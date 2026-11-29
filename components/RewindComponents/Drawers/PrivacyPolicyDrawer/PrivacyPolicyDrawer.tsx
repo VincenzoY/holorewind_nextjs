@@ -30,14 +30,7 @@ const PrivacyPolicyDrawer = NiceModal.create(() => {
                     <Link href="https://policies.google.com/privacy">Google Privacy Policy</Link>.
                   </li>
                   <li>
-                    Channel and Video information from Holodex&apos;s API about channels under Cover Corporation are stored for rewind generation and sharing.
-                  </li>
-                  <li>
-                    Any data from the YouTube API or Holodex API generated from your activity is not shared with internal 
-                    or external parties.
-                  </li>
-                  <li>
-                    No third-party ads are served, nor user data is collected from your device.
+                    Anonymized user analytics are collected using <Link href="https://umami.is/">Umami</Link>. No third-party ads are served
                   </li>
                   <li>
                     Our website may feature embedded videos from YouTube. When you watch these videos, YouTube 
