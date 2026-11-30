@@ -2,7 +2,7 @@
 
 import Button from "@/components/GenericComponents/Button/Button";
 import MainLogo from "@/components/Icons/MainLogo/MainLogo";
-import { PrivacyPolicyFooter } from "@/components/RewindComponents/Drawers/PrivacyPolicyDrawer/PrivacyPolicyDrawer";
+import { ArtCreditFooter } from "@/components/RewindComponents/Drawers/PrivacyPolicyDrawer/PrivacyPolicyDrawer";
 import { getCurrentRewindYear } from "@/lib/utils/utils";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,7 +16,7 @@ export default function Page() {
           <Button>Create Your {getCurrentRewindYear()} Rewind</Button>
         </Link>
       </div>
-      <PrivacyPolicyFooter />
+      <ArtCreditFooter />
       <BackgroundImage />
     </div>
   )
