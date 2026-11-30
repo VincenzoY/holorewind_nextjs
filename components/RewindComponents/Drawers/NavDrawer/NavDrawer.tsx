@@ -3,6 +3,7 @@ import Logo from "@/components/Icons/Logo/Logo"
 import NiceModal, { useModal } from "@ebay/nice-modal-react"
 import Link from "next/link"
 import CreditsDrawer from "../CreditsDrawer/CreditsDrawer"
+import PrivacyPolicyDrawer from "../PrivacyPolicyDrawer/PrivacyPolicyDrawer"
 import HelpDrawer from "../HelpDrawer/HelpDrawer"
 import { useLocalStorage } from "@/lib/hooks/useLocalStorage"
 import { useEffect, useState } from "react"
@@ -58,6 +59,9 @@ const NavDrawer: React.FC<NavDrawerProps> = () => {
                 </div>
                 <div className="border-solid border-b-2 border-b-page-white p-4 cursor-pointer" onClick={() => NiceModal.show(CreditsDrawer)}>
                     Credits
+                </div>
+                <div className="border-solid border-b-2 border-b-page-white p-4 cursor-pointer" onClick={() => NiceModal.show(PrivacyPolicyDrawer)}>
+                    Privacy Policy
                 </div>
             </div>
         </LeftDrawer>

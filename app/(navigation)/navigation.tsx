@@ -5,10 +5,12 @@ import IconButton from "@/components/GenericComponents/IconButton/IconButton"
 import BarsIcon from "@/components/Icons/BarsIcon/BarsIcon"
 import CircleInfoIcon from "@/components/Icons/CircleInfoIcon/CircleInfoIcon"
 import CircleQuestionIcon from "@/components/Icons/CircleQuestionIcon/CircleQuestionIcon"
+import UserShieldIcon from "@/components/Icons/UserShieldIcon/UserShieldIcon"
 import Logo from "@/components/Icons/Logo/Logo"
 import MainLogo from "@/components/Icons/MainLogo/MainLogo"
 import CreditsDrawer from "@/components/RewindComponents/Drawers/CreditsDrawer/CreditsDrawer"
 import HelpDrawer from "@/components/RewindComponents/Drawers/HelpDrawer/HelpDrawer"
+import PrivacyPolicyDrawer from "@/components/RewindComponents/Drawers/PrivacyPolicyDrawer/PrivacyPolicyDrawer"
 import NavDrawer from "@/components/RewindComponents/Drawers/NavDrawer/NavDrawer"
 import { useLocalStorage } from "@/lib/hooks/useLocalStorage"
 import NiceModal from "@ebay/nice-modal-react"
@@ -68,6 +70,9 @@ export default function Navigation() {
                         </IconButton>
                         <IconButton size="sm" onClick={() => NiceModal.show(CreditsDrawer)}>
                             <CircleInfoIcon width={24} height={24} className="fill-page-white"/>
+                        </IconButton>
+                        <IconButton size="sm" onClick={() => NiceModal.show(PrivacyPolicyDrawer)}>
+                            <UserShieldIcon width={24} height={24} className="fill-page-white"/>
                         </IconButton>
                     </div>
                 </div>
