@@ -90,3 +90,11 @@ export function PrivacyPolicyFooter() {
     </div>
   )
 }
+
+export function ArtCreditFooter() {
+  return (
+    <div className="fixed bottom-0 right-0 bg-page-white px-2 py-1 rounded-sm text-xs md:text-sm">
+      Art by <Link href="https://x.com/_moch0rizo" target="_blank" rel="noopener noreferrer">@_moch0rizo</Link>
+    </div>
+  )
+}
