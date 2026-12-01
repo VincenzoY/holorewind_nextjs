@@ -19,6 +19,9 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: "HoloRewind",
   description: "Create a recap of your Hololive watch history",
+  openGraph: {
+    images: [{ url: "/opengraph/2026.jpeg", alt: "HoloRewind" }],
+  },
   metadataBase: new URL(process.env.NODE_ENV === "production" ? 'https://holorewind.com' : 'http://localhost:3000'),
 };
 
